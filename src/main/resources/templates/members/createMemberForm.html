@@ -1,0 +1,30 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 등록 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>회원 등록</h1>
+    <p th:if="${message}" th:text="${message}"></p>
+    <form action="/members/new" method="post">
+        <p>
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" th:value="${member.name}" maxlength="10" required>
+        </p>
+        <p>
+            <label for="birthDate">생년월일</label>
+            <input type="date" id="birthDate" name="birthDate" th:value="${member.birthDate}" required>
+        </p>
+        <p>
+            <label for="phone">전화번호</label>
+            <input type="text" id="phone" name="phone" th:value="${member.phone}" maxlength="20" placeholder="010-0000-0000" required>
+        </p>
+        <button type="submit">등록</button>
+        <a href="/members">목록</a>
+    </form>
+</main>
+</body>
+</html>

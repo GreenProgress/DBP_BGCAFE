@@ -1,0 +1,42 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>메뉴 관리 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>메뉴 관리</h1>
+    <p><a href="/menus/new">메뉴 등록</a></p>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>메뉴번호</th>
+            <th>메뉴이름</th>
+            <th>카테고리</th>
+            <th>가격</th>
+            <th>재고수량</th>
+            <th>관리</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="menu : ${menus}">
+            <td th:text="${menu.id}"></td>
+            <td th:text="${menu.name}"></td>
+            <td th:text="${menu.category}"></td>
+            <td th:text="${menu.price}"></td>
+            <td th:text="${menu.stock}"></td>
+            <td>
+                <form action="/menus/delete" method="post">
+                    <a th:href="@{/menus/edit(id=${menu.id})}">수정</a>
+                    <input type="hidden" name="id" th:value="${menu.id}">
+                    <button type="submit">삭제</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

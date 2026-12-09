@@ -1,0 +1,15 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>알림 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>알림</h1>
+    <p th:text="${message}"></p>
+    <p><a href="/">처음으로</a></p>
+</main>
+</body>
+</html>

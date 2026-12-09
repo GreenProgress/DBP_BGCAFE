@@ -1,0 +1,109 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 상세 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>회원 상세</h1>
+    <h2>회원정보</h2>
+    <table border="1">
+        <tr>
+            <th>회원번호</th>
+            <td th:text="${detail.member.id}"></td>
+            <th>이름</th>
+            <td th:text="${detail.member.name}"></td>
+            <th>전화번호</th>
+            <td th:text="${detail.member.phone}"></td>
+        </tr>
+        <tr>
+            <th>생년월일</th>
+            <td th:text="${detail.member.birthDate}"></td>
+            <th>나이</th>
+            <td th:text="${detail.member.age}"></td>
+            <th>가입일자</th>
+            <td th:text="${detail.member.joinDate}"></td>
+        </tr>
+        <tr>
+            <th>등급</th>
+            <td th:text="${detail.member.grade}"></td>
+            <th>포인트</th>
+            <td th:text="${detail.member.point}"></td>
+            <th>탈퇴여부</th>
+            <td th:text="${detail.member.withdrawn == 'T' ? '탈퇴' : '이용'}"></td>
+        </tr>
+        <tr>
+            <th>총방문횟수</th>
+            <td th:text="${detail.member.visitCount}"></td>
+            <th>누적결제금액</th>
+            <td th:text="${detail.member.totalPaid}"></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+
+    <h2>이용·결제내역</h2>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>청구번호</th>
+            <th>이용날짜</th>
+            <th>시작</th>
+            <th>종료</th>
+            <th>이용시간(분)</th>
+            <th>테이블</th>
+            <th>요금제</th>
+            <th>최종요금</th>
+            <th>사용포인트</th>
+            <th>적립포인트</th>
+            <th>최종결제금액</th>
+            <th>결제수단</th>
+            <th>결제상태</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="payment : ${detail.payments}">
+            <td th:text="${payment.invoiceId}"></td>
+            <td th:text="${payment.useDate}"></td>
+            <td th:text="${#dates.format(payment.startTime, 'HH:mm')}"></td>
+            <td th:text="${#dates.format(payment.endTime, 'HH:mm')}"></td>
+            <td th:text="${payment.minutes}"></td>
+            <td th:text="${payment.tableNo}"></td>
+            <td th:text="${payment.planName}"></td>
+            <td th:text="${payment.totalFee}"></td>
+            <td th:text="${payment.usedPoint}"></td>
+            <td th:text="${payment.earnedPoint}"></td>
+            <td th:text="${payment.paidAmount}"></td>
+            <td th:text="${payment.payMethod}"></td>
+            <td th:text="${payment.payStatus}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${detail.payments.isEmpty()}">이용·결제내역이 없습니다.</p>
+
+    <h2>등급변경이력</h2>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>변경일시</th>
+            <th>이전등급</th>
+            <th>변경등급</th>
+            <th>변경사유</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="history : ${detail.gradeHistories}">
+            <td th:text="${#dates.format(history.changedAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td th:text="${history.oldGrade}"></td>
+            <td th:text="${history.newGrade}"></td>
+            <td th:text="${history.reason}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${detail.gradeHistories.isEmpty()}">등급변경이력이 없습니다.</p>
+    <p><a href="/members">회원 목록</a></p>
+</main>
+</body>
+</html>

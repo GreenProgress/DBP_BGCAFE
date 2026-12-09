@@ -1,0 +1,69 @@
+package bgcafe;
+
+import bgcafe.repository.*;
+import bgcafe.service.*;
+import jakarta.persistence.EntityManager;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import javax.sql.DataSource;
+
+// 각 Repository는 return 문의 주석을 바꿔서 작동 방식 변경이 가능하다.
+@Configuration
+public class SpringConfig {
+    private final DataSource dataSource;
+    private final EntityManager em;
+
+    @Autowired
+    public SpringConfig(DataSource dataSource, EntityManager em) {
+        this.dataSource = dataSource;
+        this.em = em;
+    }
+
+    // ===== 공통 : 시퀀스로 새 번호 발급 =====
+    @Bean
+    public SequenceRepository sequenceRepository() {
+        return new JdbcSequenceRepository(dataSource);
+//        return new JdbcTemplateSequenceRepository(dataSource);
+    }
+
+    // ===== 메뉴 관리 =====
+    @Bean
+    public MenuService menuService() {
+        return new MenuService(menuRepository(), sequenceRepository());
+    }
+
+    @Bean
+    public MenuRepository menuRepository() {
+        return new JdbcMenuRepository(dataSource);
+//        return new JdbcTemplateMenuRepository(dataSource);
+//        return new JpaMenuRepository(em);
+    }
+
+    // ===== 회원 관리 =====
+    @Bean
+    public MemberService memberService() {
+        return new MemberService(memberRepository(), sequenceRepository());
+    }
+
+    @Bean
+    public MemberRepository memberRepository() {
+        return new JdbcMemberRepository(dataSource);
+//        return new JdbcTemplateMemberRepository(dataSource);
+//        return new JpaMemberRepository(em);
+    }
+
+    // ===== 회원 상세 =====
+    @Bean
+    public MemberDetailService memberDetailService() {
+        return new MemberDetailService(memberRepository(), memberDetailRepository());
+    }
+
+    @Bean
+    public MemberDetailRepository memberDetailRepository() {
+        return new JdbcMemberDetailRepository(dataSource);
+//        return new JdbcTemplateMemberDetailRepository(dataSource);
+//        return new JpaMemberDetailRepository(em);
+    }
+}

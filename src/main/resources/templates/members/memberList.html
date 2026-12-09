@@ -1,0 +1,75 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 관리 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>회원 관리</h1>
+    <form action="/members" method="post">
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name" th:value="${search.name}">
+        <label for="phone">전화번호</label>
+        <input type="text" id="phone" name="phone" th:value="${search.phone}">
+        <label for="grade">등급</label>
+        <select id="grade" name="grade">
+            <option value="">전체</option>
+            <option value="일반" th:selected="${search.grade == '일반'}">일반</option>
+            <option value="실버" th:selected="${search.grade == '실버'}">실버</option>
+            <option value="골드" th:selected="${search.grade == '골드'}">골드</option>
+            <option value="VIP" th:selected="${search.grade == 'VIP'}">VIP</option>
+        </select>
+        <label for="withdrawn">탈퇴여부</label>
+        <select id="withdrawn" name="withdrawn">
+            <option value="">전체</option>
+            <option value="F" th:selected="${search.withdrawn == 'F'}">이용 회원</option>
+            <option value="T" th:selected="${search.withdrawn == 'T'}">탈퇴 회원</option>
+        </select>
+        <button type="submit">검색</button>
+    </form>
+    <p><a href="/members/new">회원 등록</a></p>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>회원번호</th>
+            <th>이름</th>
+            <th>생년월일</th>
+            <th>나이</th>
+            <th>전화번호</th>
+            <th>가입일자</th>
+            <th>총방문횟수</th>
+            <th>누적결제금액</th>
+            <th>등급</th>
+            <th>포인트</th>
+            <th>탈퇴여부</th>
+            <th>관리</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="member : ${members}">
+            <td th:text="${member.id}"></td>
+            <td><a th:href="@{/members/detail(id=${member.id})}" th:text="${member.name}"></a></td>
+            <td th:text="${member.birthDate}"></td>
+            <td th:text="${member.age}"></td>
+            <td th:text="${member.phone}"></td>
+            <td th:text="${member.joinDate}"></td>
+            <td th:text="${member.visitCount}"></td>
+            <td th:text="${member.totalPaid}"></td>
+            <td th:text="${member.grade}"></td>
+            <td th:text="${member.point}"></td>
+            <td th:text="${member.withdrawn == 'T' ? '탈퇴' : ''}"></td>
+            <td>
+                <form action="/members/withdraw" method="post" th:if="${member.withdrawn == 'F'}">
+                    <a th:href="@{/members/edit(id=${member.id})}">수정</a>
+                    <input type="hidden" name="id" th:value="${member.id}">
+                    <button type="submit">탈퇴</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
