@@ -25,6 +25,11 @@ public class JdbcSequenceRepository implements SequenceRepository {
         return next("SELECT 메뉴SEQ.NEXTVAL FROM DUAL");
     }
 
+    @Override
+    public int nextGameId() {
+        return next("SELECT 보드게임SEQ.NEXTVAL FROM DUAL");
+    }
+
     private int next(String sql) {
         Connection conn = null;
         PreparedStatement pstmt = null;

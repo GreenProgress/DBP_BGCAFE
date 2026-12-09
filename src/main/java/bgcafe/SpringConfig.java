@@ -66,4 +66,41 @@ public class SpringConfig {
 //        return new JdbcTemplateMemberDetailRepository(dataSource);
 //        return new JpaMemberDetailRepository(em);
     }
+
+    // ===== 현재 이용 현황 =====
+    @Bean
+    public UsageStatusService usageStatusService() {
+        return new UsageStatusService(usageStatusRepository());
+    }
+
+    @Bean
+    public UsageStatusRepository usageStatusRepository() {
+        return new JdbcUsageStatusRepository(dataSource);
+//        return new JdbcTemplateUsageStatusRepository(dataSource);
+//        return new JpaUsageStatusRepository(em);
+    }
+
+    // ===== 보드게임 관리 =====
+    @Bean
+    public BoardGameService boardGameService() {
+        return new BoardGameService(boardGameRepository(), sequenceRepository());
+    }
+
+    @Bean
+    public BoardGameRepository boardGameRepository() {
+        return new JdbcBoardGameRepository(dataSource);
+//        return new JdbcTemplateBoardGameRepository(dataSource);
+    }
+
+    // ===== 매출 조회 =====
+    @Bean
+    public SalesService salesService() {
+        return new SalesService(salesRepository());
+    }
+
+    @Bean
+    public SalesRepository salesRepository() {
+        return new JdbcSalesRepository(dataSource);
+//        return new JdbcTemplateSalesRepository(dataSource);
+    }
 }

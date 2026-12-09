@@ -1,0 +1,46 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>현재 이용 현황 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>현재 이용 현황</h1>
+    <p th:text="|이용 중 ${usages.size()}건|"></p>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>기록번호</th>
+            <th>회원번호</th>
+            <th>이름</th>
+            <th>등급</th>
+            <th>포인트</th>
+            <th>테이블</th>
+            <th>수용인원</th>
+            <th>요금제</th>
+            <th>기본금액</th>
+            <th>이용날짜</th>
+            <th>시작</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="usage : ${usages}">
+            <td th:text="${usage.recordId}"></td>
+            <td th:text="${usage.memberId}"></td>
+            <td th:text="${usage.memberName}"></td>
+            <td th:text="${usage.grade}"></td>
+            <td th:text="${usage.point}"></td>
+            <td th:text="${usage.tableNo}"></td>
+            <td th:text="${usage.capacity}"></td>
+            <td th:text="${usage.planName}"></td>
+            <td th:text="${usage.basePrice}"></td>
+            <td th:text="${usage.useDate}"></td>
+            <td th:text="${#dates.format(usage.startTime, 'HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

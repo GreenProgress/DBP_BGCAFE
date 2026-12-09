@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>매출 조회 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>매출 조회</h1>
+    <p th:if="${message}" th:text="${message}"></p>
+    <form action="/sales" method="post">
+        <label for="startDate">기간</label>
+        <input type="date" id="startDate" name="startDate" th:value="${search.startDate}">
+        ~
+        <input type="date" id="endDate" name="endDate" th:value="${search.endDate}">
+        <label for="payMethod">결제수단</label>
+        <select id="payMethod" name="payMethod">
+            <option value="">전체</option>
+            <option value="현금" th:selected="${search.payMethod == '현금'}">현금</option>
+            <option value="신용카드" th:selected="${search.payMethod == '신용카드'}">신용카드</option>
+            <option value="삼성페이" th:selected="${search.payMethod == '삼성페이'}">삼성페이</option>
+            <option value="네이버페이" th:selected="${search.payMethod == '네이버페이'}">네이버페이</option>
+            <option value="카카오페이" th:selected="${search.payMethod == '카카오페이'}">카카오페이</option>
+        </select>
+        <label for="groupType">집계기준</label>
+        <select id="groupType" name="groupType">
+            <option value="day" th:selected="${search.groupType == 'day'}">일별</option>
+            <option value="month" th:selected="${search.groupType == 'month'}">월별</option>
+            <option value="plan" th:selected="${search.groupType == 'plan'}">요금제별</option>
+        </select>
+        <button type="submit">조회</button>
+    </form>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>구분</th>
+            <th>결제수단</th>
+            <th>결제건수</th>
+            <th>최종요금</th>
+            <th>사용포인트</th>
+            <th>최종결제금액</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.groupName}"></td>
+            <td th:text="${row.payMethod}"></td>
+            <td th:text="${row.count}"></td>
+            <td th:text="${row.totalFee}"></td>
+            <td th:text="${row.usedPoint}"></td>
+            <td th:text="${row.paidAmount}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${rows != null and rows.isEmpty()}">조건에 맞는 매출이 없습니다.</p>
+</main>
+</body>
+</html>

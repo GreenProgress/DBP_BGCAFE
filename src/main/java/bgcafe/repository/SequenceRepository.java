@@ -4,4 +4,5 @@ package bgcafe.repository;
 public interface SequenceRepository {
     int nextMemberId();
     int nextMenuId();
+    int nextGameId();
 }

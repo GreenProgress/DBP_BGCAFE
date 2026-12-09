@@ -1,0 +1,42 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>보드게임 수정 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>보드게임 수정</h1>
+    <p th:if="${message}" th:text="${message}"></p>
+    <form action="/games/edit" method="post">
+        <input type="hidden" name="id" th:value="${game.id}">
+        <p>
+            <label for="name">게임이름</label>
+            <input type="text" id="name" name="name" th:value="${game.name}" maxlength="40" required>
+        </p>
+        <p>
+            <label for="minPlayers">최소 적정인원</label>
+            <input type="number" id="minPlayers" name="minPlayers" th:value="${game.minPlayers}" min="1" max="99" required>
+        </p>
+        <p>
+            <label for="maxPlayers">최대 적정인원</label>
+            <input type="number" id="maxPlayers" name="maxPlayers" th:value="${game.maxPlayers}" min="1" max="99" required>
+        </p>
+        <p>
+            <label for="maker">제작사</label>
+            <input type="text" id="maker" name="maker" th:value="${game.maker}" maxlength="30" required>
+        </p>
+        <p>
+            장르
+            <label th:each="genre : ${allGenres}">
+                <input type="checkbox" name="genres" th:value="${genre}" th:checked="${game.genres.contains(genre)}">
+                <span th:text="${genre}"></span>
+            </label>
+        </p>
+        <button type="submit">수정</button>
+        <a href="/games">목록</a>
+    </form>
+</main>
+</body>
+</html>

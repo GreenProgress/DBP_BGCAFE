@@ -20,4 +20,9 @@ public class JdbcTemplateSequenceRepository implements SequenceRepository {
     public int nextMenuId() {
         return jdbcTemplate.queryForObject("SELECT 메뉴SEQ.NEXTVAL FROM DUAL", Integer.class);
     }
+
+    @Override
+    public int nextGameId() {
+        return jdbcTemplate.queryForObject("SELECT 보드게임SEQ.NEXTVAL FROM DUAL", Integer.class);
+    }
 }
