@@ -2,40 +2,46 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>보드게임 등록 - 보드게임 카페 관리</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<nav th:replace="~{fragments/sidebar :: sidebar('games')}"></nav>
 <main>
-    <h1>보드게임 등록</h1>
-    <p th:if="${message}" th:text="${message}"></p>
-    <form action="/games/new" method="post">
+    <div class="center">
+    <form class="panel" action="/games/new" method="post">
+        <h1>보드게임 등록</h1>
+        <p class="message" th:if="${message}" th:text="${message}"></p>
         <p>
             <label for="name">게임이름</label>
-            <input type="text" id="name" name="name" th:value="${game.name}" maxlength="40" required>
+            <input id="name" name="name" type="text" th:value="${game.name}" maxlength="40" required>
         </p>
         <p>
             <label for="minPlayers">최소 적정인원</label>
-            <input type="number" id="minPlayers" name="minPlayers" th:value="${game.minPlayers}" min="1" max="99" required>
+            <input id="minPlayers" name="minPlayers" type="number" th:value="${game.minPlayers}" min="1" max="99" required>
         </p>
         <p>
             <label for="maxPlayers">최대 적정인원</label>
-            <input type="number" id="maxPlayers" name="maxPlayers" th:value="${game.maxPlayers}" min="1" max="99" required>
+            <input id="maxPlayers" name="maxPlayers" type="number" th:value="${game.maxPlayers}" min="1" max="99" required>
         </p>
         <p>
             <label for="maker">제작사</label>
-            <input type="text" id="maker" name="maker" th:value="${game.maker}" maxlength="30" required>
+            <input id="maker" name="maker" type="text" th:value="${game.maker}" maxlength="30" required>
         </p>
-        <p>
+        <div class="genres">
             장르
             <label th:each="genre : ${allGenres}">
                 <input type="checkbox" name="genres" th:value="${genre}" th:checked="${game.genres.contains(genre)}">
                 <span th:text="${genre}"></span>
             </label>
-        </p>
-        <button type="submit">등록</button>
-        <a href="/games">목록</a>
+        </div>
+        <div class="buttons">
+            <a class="button" href="/games">목록</a>
+            <button type="submit" class="main-button">등록</button>
+        </div>
     </form>
+    </div>
 </main>
 </body>
 </html>

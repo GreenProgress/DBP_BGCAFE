@@ -2,14 +2,16 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>알림 - 보드게임 카페 관리</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<nav th:replace="~{fragments/sidebar :: sidebar('')}"></nav>
 <main>
-    <h1>알림</h1>
-    <p th:text="${message}"></p>
-    <p><a href="/">처음으로</a></p>
+    <div class="title"><h1>알림</h1></div>
+    <p class="message" th:text="${message}"></p>
+    <a class="button" href="/">처음으로</a>
 </main>
 </body>
 </html>

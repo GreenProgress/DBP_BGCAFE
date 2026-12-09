@@ -2,58 +2,65 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>매출 조회 - 보드게임 카페 관리</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<nav th:replace="~{fragments/sidebar :: sidebar('sales')}"></nav>
 <main>
-    <h1>매출 조회</h1>
-    <p th:if="${message}" th:text="${message}"></p>
-    <form action="/sales" method="post">
-        <label for="startDate">기간</label>
-        <input type="date" id="startDate" name="startDate" th:value="${search.startDate}">
+    <div class="title"><h1>매출 조회</h1></div>
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+    <form class="search" action="/sales" method="post">
+        <label>기간 <input type="date" name="startDate" th:value="${search.startDate}"></label>
         ~
-        <input type="date" id="endDate" name="endDate" th:value="${search.endDate}">
-        <label for="payMethod">결제수단</label>
-        <select id="payMethod" name="payMethod">
-            <option value="">전체</option>
-            <option value="현금" th:selected="${search.payMethod == '현금'}">현금</option>
-            <option value="신용카드" th:selected="${search.payMethod == '신용카드'}">신용카드</option>
-            <option value="삼성페이" th:selected="${search.payMethod == '삼성페이'}">삼성페이</option>
-            <option value="네이버페이" th:selected="${search.payMethod == '네이버페이'}">네이버페이</option>
-            <option value="카카오페이" th:selected="${search.payMethod == '카카오페이'}">카카오페이</option>
-        </select>
-        <label for="groupType">집계기준</label>
-        <select id="groupType" name="groupType">
-            <option value="day" th:selected="${search.groupType == 'day'}">일별</option>
-            <option value="month" th:selected="${search.groupType == 'month'}">월별</option>
-            <option value="plan" th:selected="${search.groupType == 'plan'}">요금제별</option>
-        </select>
+        <input type="date" name="endDate" aria-label="종료일" th:value="${search.endDate}">
+        <label>결제수단
+            <select name="payMethod">
+                <option value="">전체</option>
+                <option value="현금" th:selected="${search.payMethod == '현금'}">현금</option>
+                <option value="신용카드" th:selected="${search.payMethod == '신용카드'}">신용카드</option>
+                <option value="삼성페이" th:selected="${search.payMethod == '삼성페이'}">삼성페이</option>
+                <option value="네이버페이" th:selected="${search.payMethod == '네이버페이'}">네이버페이</option>
+                <option value="카카오페이" th:selected="${search.payMethod == '카카오페이'}">카카오페이</option>
+            </select>
+        </label>
+        <label>집계기준
+            <select name="groupType">
+                <option value="day" th:selected="${search.groupType == 'day'}">일별</option>
+                <option value="month" th:selected="${search.groupType == 'month'}">월별</option>
+                <option value="plan" th:selected="${search.groupType == 'plan'}">요금제별</option>
+            </select>
+        </label>
         <button type="submit">조회</button>
     </form>
-    <table border="1">
+    <div class="cards" th:if="${rows != null and !rows.isEmpty()}" th:with="total=${rows.get(rows.size() - 1)}">
+        <span th:text="|총 매출 : ${#numbers.formatInteger(total.paidAmount, 1, 'COMMA')}원|"></span>
+        <span th:text="|결제 건수 : ${total.count}건|"></span>
+    </div>
+    <table>
         <thead>
         <tr>
             <th>구분</th>
             <th>결제수단</th>
-            <th>결제건수</th>
-            <th>최종요금</th>
-            <th>사용포인트</th>
-            <th>최종결제금액</th>
+            <th class="num">결제건수</th>
+            <th class="num">최종요금</th>
+            <th class="num">사용포인트</th>
+            <th class="num">최종결제금액</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="row : ${rows}">
+        <tr th:each="row : ${rows}" th:classappend="${row.groupName == '합계' ? 'total' : (row.payMethod == '소계' ? 'subtotal' : '')}">
             <td th:text="${row.groupName}"></td>
             <td th:text="${row.payMethod}"></td>
-            <td th:text="${row.count}"></td>
-            <td th:text="${row.totalFee}"></td>
-            <td th:text="${row.usedPoint}"></td>
-            <td th:text="${row.paidAmount}"></td>
+            <td class="num" th:text="${#numbers.formatInteger(row.count, 1, 'COMMA')}"></td>
+            <td class="num" th:text="|${#numbers.formatInteger(row.totalFee, 1, 'COMMA')}원|"></td>
+            <td class="num" th:text="${#numbers.formatInteger(row.usedPoint, 1, 'COMMA')}"></td>
+            <td class="num" th:text="|${#numbers.formatInteger(row.paidAmount, 1, 'COMMA')}원|"></td>
         </tr>
         </tbody>
     </table>
-    <p th:if="${rows != null and rows.isEmpty()}">조건에 맞는 매출이 없습니다.</p>
+    <p class="empty" th:if="${rows != null and rows.isEmpty()}">조건에 맞는 매출이 없습니다.</p>
 </main>
 </body>
 </html>

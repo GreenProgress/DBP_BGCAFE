@@ -2,13 +2,21 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>보드게임 카페 DB 관리 프로그램 - 보드게임 카페 관리</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>처음 화면 - 보드게임 카페 관리</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<nav th:replace="~{fragments/sidebar :: sidebar('')}"></nav>
 <main>
-    <h1>보드게임 카페 DB 관리 프로그램</h1>
-    <p>위의 메뉴에서 관리할 항목을 선택하세요.</p>
+    <div class="title"><h1>관리할 항목을 선택하세요</h1></div>
+    <div class="home">
+        <a href="/usages"><strong>현재 이용 현황</strong><span>이용 중인 테이블 확인, 퇴장/정산</span></a>
+        <a href="/sales"><strong>매출 조회</strong><span>일별, 월별, 요금제별 매출</span></a>
+        <a href="/menus"><strong>메뉴 관리</strong><span>메뉴와 재고 관리</span></a>
+        <a href="/members"><strong>회원 관리</strong><span>회원 검색, 이용·결제내역, 환불</span></a>
+        <a href="/games"><strong>보드게임 관리</strong><span>보드게임 검색, 대여 여부 확인, 등록, 수정, 삭제</span></a>
+    </div>
 </main>
 </body>
 </html>

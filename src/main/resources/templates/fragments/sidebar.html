@@ -1,16 +1,16 @@
 <!DOCTYPE HTML>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <body>
-<!-- 모든 화면에서 함께 쓰는 사이드바 -->
-<nav th:fragment="sidebar">
-    <h2><a href="/">보드게임 카페 관리</a></h2>
-    <ul>
-        <li><a href="/usages">현재 이용 현황</a></li>
-        <li><a href="/sales">매출 조회</a></li>
-        <li><a href="/menus">메뉴 관리</a></li>
-        <li><a href="/members">회원 관리</a></li>
-        <li><a href="/games">보드게임 관리</a></li>
-    </ul>
+<!-- 모든 화면에서 함께 쓰는 사이드바 (menu : 지금 보고 있는 메뉴) -->
+<nav class="sidebar" th:fragment="sidebar(menu)">
+    <div>
+        <a class="brand" href="/">보드게임 카페<br>관리 프로그램</a>
+        <a href="/usages" th:classappend="${menu == 'usages'} ? 'on'">현재 이용 현황</a>
+        <a href="/sales" th:classappend="${menu == 'sales'} ? 'on'">매출 조회</a>
+        <a href="/menus" th:classappend="${menu == 'menus'} ? 'on'">메뉴 관리</a>
+        <a href="/members" th:classappend="${menu == 'members'} ? 'on'">회원 관리</a>
+        <a href="/games" th:classappend="${menu == 'games'} ? 'on'">보드게임 관리</a>
+    </div>
 </nav>
 </body>
 </html>

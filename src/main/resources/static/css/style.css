@@ -1,0 +1,585 @@
+@charset "UTF-8";
+
+/* 보드게임 카페 관리 프로그램 공통 스타일 */
+:root {
+    --bg: #eceff5;
+    --hover: #f5f7fb;
+    --card: #ffffff;
+    --line: #d5dbe7;
+    --line-input: #b6bfd0;
+    --text: #1f2636;
+    --sub: #5b657a;
+    --side: #232b3e;
+    --head: #dde3ef;
+    --main: #3d5fc4;
+    --main-dark: #2f4ca3;
+    --main-soft: #e6ecfb;
+    --selected: #cfdcff;
+    --ok: #1f6b50;
+    --ok-soft: #e0f2ea;
+    --error: #b23a48;
+    --error-soft: #fbe9eb;
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 "Pretendard", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+/* ===== 사이드바 ===== */
+.sidebar {
+    background: var(--side);
+}
+
+.sidebar div {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: 4px;
+    padding: 26px 14px;
+}
+
+.sidebar a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #bcc5d8;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #313b53;
+    color: #fff;
+}
+
+.sidebar :focus-visible {
+    outline-color: #fff;
+}
+
+.sidebar a.on {
+    background: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+.sidebar a.brand {
+    margin-bottom: 18px;
+    background: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* ===== 본문 ===== */
+main {
+    padding: 28px 32px 48px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+h2 {
+    margin: 34px 0 12px;
+    font-size: 18px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    margin-bottom: 18px;
+}
+
+.title .button {
+    margin-left: auto;
+}
+
+.count, .empty, .off {
+    color: var(--sub);
+}
+
+.message {
+    margin: 0 0 18px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: var(--error-soft);
+    color: var(--error);
+    font-weight: 500;
+}
+
+/* ===== 버튼과 입력 칸 ===== */
+button, .button {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid var(--line-input);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background: var(--hover);
+}
+
+.main-button {
+    border-color: var(--main);
+    background: var(--main);
+    color: #fff;
+}
+
+.main-button:hover {
+    border-color: var(--main-dark);
+    background: var(--main-dark);
+}
+
+.main-button:disabled {
+    border-color: var(--line);
+    background: var(--line);
+    color: var(--sub);
+    cursor: not-allowed;
+}
+
+input, select {
+    height: 39px;
+    padding: 0 11px;
+    border: 1px solid var(--line-input);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+input[type=checkbox] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--main);
+    vertical-align: -2px;
+}
+
+input[type=number] {
+    width: 100px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: 1px;
+}
+
+/* ===== 검색 조건 ===== */
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.search > label input:not([type=checkbox]), .search > label select {
+    margin-left: 6px;
+}
+
+.search input[type=text] {
+    width: 140px;
+}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.search .genres {
+    width: 100%;
+}
+
+.genres label {
+    padding: 3px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.genres label:hover {
+    background: var(--hover);
+}
+
+.genres label:has(:checked) {
+    border-color: var(--main);
+    background: var(--main-soft);
+    color: var(--main-dark);
+}
+
+/* ===== 표 ===== */
+table {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    border-spacing: 0;
+    background: var(--card);
+}
+
+th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    word-break: keep-all;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: var(--head);
+    border-bottom: 1px solid var(--line-input);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 12px;
+}
+
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 12px;
+}
+
+td.num, th.num {
+    text-align: right;
+    padding-right: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+td.num, td.nowrap {
+    white-space: nowrap;
+}
+
+td form {
+    display: inline-block;
+}
+
+td .button + form {
+    margin-left: 4px;
+}
+
+tr.click td a:not(.button) {
+    text-decoration: none;
+}
+
+td button, td .button {
+    padding: 3px 11px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* 줄 전체를 누를 수 있는 표 */
+tr.click {
+    cursor: pointer;
+}
+
+tr.click:hover {
+    background: var(--hover);
+}
+
+tr.click:focus-visible {
+    outline-offset: -2px;
+}
+
+tr.click.selected {
+    background: var(--selected);
+}
+
+td.actions {
+    cursor: default;
+}
+
+tr.subtotal td {
+    background: var(--hover);
+    font-weight: 700;
+}
+
+tr.total td {
+    background: var(--main-soft);
+    color: var(--main-dark);
+    font-weight: 700;
+}
+
+/* 등급, 상태 표시 */
+.badge {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 6px;
+    background: #eceff5;
+    color: #4b556a;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.badge.실버 {
+    background: #e3eaf3;
+    color: #3b5674;
+}
+
+.badge.골드 {
+    background: #fbefcf;
+    color: #7a5600;
+}
+
+.badge.VIP {
+    background: #f0e4f6;
+    color: #6d3590;
+}
+
+.badge.가능, .badge.완료 {
+    background: var(--ok-soft);
+    color: var(--ok);
+}
+
+.badge.대여중, .badge.환불 {
+    background: var(--error-soft);
+    color: var(--error);
+}
+
+/* ===== 상자 ===== */
+.panel {
+    max-width: 560px;
+    padding: 24px 28px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+/* 등록·수정 창 : 화면 가운데에 표시 */
+.center {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 76px);
+}
+
+.center .panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 30px 34px;
+    box-shadow: 0 8px 30px rgb(31 38 54 / 8%);
+}
+
+.center h1 {
+    margin-bottom: 24px;
+}
+
+.panel p:not(.message) {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+    margin: 0 0 14px;
+}
+
+.panel p input {
+    width: 100%;
+}
+
+.panel .buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+/* 현재 이용 현황 : 화면 아래에 붙어 있는 정산 상자 */
+.checkout {
+    position: sticky;
+    bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    max-width: none;
+    margin-top: 20px;
+    padding: 16px 22px;
+    box-shadow: 0 8px 30px rgb(31 38 54 / 14%);
+}
+
+.checkout h2 {
+    margin: 0;
+}
+
+.checkout output {
+    min-width: 210px;
+    color: var(--sub);
+}
+
+.checkout label select, .checkout label input {
+    margin-left: 8px;
+}
+
+.checkout button {
+    margin-left: auto;
+}
+
+/* 이름과 값을 짝지어 보여 주는 목록 (정산 결과, 회원정보) */
+dl {
+    margin: 0;
+}
+
+dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0;
+}
+
+dt {
+    color: var(--sub);
+}
+
+dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+dl .line {
+    margin-top: 8px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+}
+
+dl .pay, dl .pay dt {
+    color: var(--main-dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 48px;
+    max-width: none;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.cards span {
+    padding: 11px 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--main-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.home {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.home a {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    text-decoration: none;
+}
+
+.home a:hover {
+    border-color: var(--main);
+}
+
+.home strong, .home span {
+    display: block;
+}
+
+.home strong {
+    font-size: 17px;
+}
+
+.home span {
+    margin-top: 4px;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+/* 창이 좁을 때 : 표가 잘리지 않게 간격을 줄인다 */
+@media (max-width: 1400px) {
+    body {
+        grid-template-columns: 170px minmax(0, 1fr);
+        font-size: 14px;
+    }
+
+    .sidebar div {
+        padding: 22px 10px;
+    }
+
+    .sidebar a {
+        padding: 9px 11px;
+    }
+
+    main {
+        padding: 24px 18px 40px;
+    }
+
+    th, td {
+        padding: 9px 4px;
+    }
+
+    thead th {
+        font-size: 13px;
+    }
+
+    td.num, th.num {
+        padding-right: 8px;
+    }
+
+    td button, td .button {
+        padding: 2px 7px;
+        font-size: 13px;
+    }
+}
