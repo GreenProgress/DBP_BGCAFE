@@ -1,0 +1,103 @@
+<!DOCTYPE HTML>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>정산 결과 - 보드게임 카페 관리</title>
+</head>
+<body>
+<nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
+<main>
+    <h1>정산 결과</h1>
+    <table border="1">
+        <tr>
+            <th>청구번호</th>
+            <td th:text="${result.invoiceId}"></td>
+        </tr>
+        <tr>
+            <th>기록번호</th>
+            <td th:text="${result.recordId}"></td>
+        </tr>
+        <tr>
+            <th>회원번호</th>
+            <td th:text="${result.memberId}"></td>
+        </tr>
+        <tr>
+            <th>회원이름</th>
+            <td th:text="${result.memberName}"></td>
+        </tr>
+        <tr>
+            <th>요금제이름</th>
+            <td th:text="${result.planName}"></td>
+        </tr>
+        <tr>
+            <th>이용시작시각</th>
+            <td th:text="${#dates.format(result.startTime, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        <tr>
+            <th>이용종료시각</th>
+            <td th:text="${#dates.format(result.endTime, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        <tr>
+            <th>이용시간(분)</th>
+            <td th:text="${result.minutes}"></td>
+        </tr>
+        <tr>
+            <th>반납게임수</th>
+            <td th:text="${result.returnedGames}"></td>
+        </tr>
+        <tr>
+            <th>이용요금</th>
+            <td th:text="${result.useFee}"></td>
+        </tr>
+        <tr>
+            <th>메뉴금액</th>
+            <td th:text="${result.menuFee}"></td>
+        </tr>
+        <tr>
+            <th>최종요금</th>
+            <td th:text="${result.totalFee}"></td>
+        </tr>
+        <tr>
+            <th>적용등급</th>
+            <td th:text="${result.grade}"></td>
+        </tr>
+        <tr>
+            <th>할인금액</th>
+            <td th:text="${result.discount}"></td>
+        </tr>
+        <tr>
+            <th>사용포인트</th>
+            <td th:text="${result.usedPoint}"></td>
+        </tr>
+        <tr>
+            <th>적립포인트</th>
+            <td th:text="${result.earnedPoint}"></td>
+        </tr>
+        <tr>
+            <th>최종결제금액</th>
+            <td th:text="${result.paidAmount}"></td>
+        </tr>
+        <tr>
+            <th>결제수단</th>
+            <td th:text="${result.payMethod}"></td>
+        </tr>
+        <tr>
+            <th>결제시각</th>
+            <td th:text="${#dates.format(result.payTime, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        <tr>
+            <th>결제후등급</th>
+            <td th:text="${result.newGrade}"></td>
+        </tr>
+        <tr>
+            <th>잔여포인트</th>
+            <td th:text="${result.remainPoint}"></td>
+        </tr>
+    </table>
+    <p>
+        <a href="/usages">현재 이용 현황</a>
+        <a th:href="@{/members/detail(id=${result.memberId})}">회원 상세</a>
+    </p>
+</main>
+</body>
+</html>

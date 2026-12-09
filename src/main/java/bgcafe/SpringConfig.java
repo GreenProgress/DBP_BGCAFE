@@ -80,6 +80,29 @@ public class SpringConfig {
 //        return new JpaUsageStatusRepository(em);
     }
 
+    // ===== 퇴장/정산 =====
+    @Bean
+    public CheckoutService checkoutService() {
+        return new CheckoutService(checkoutRepository());
+    }
+
+    @Bean
+    public CheckoutRepository checkoutRepository() {
+        return new JdbcCheckoutRepository(dataSource);
+    }
+
+    // ===== 환불 =====
+    @Bean
+    public RefundService refundService() {
+        return new RefundService(refundRepository());
+    }
+
+    @Bean
+    public RefundRepository refundRepository() {
+        return new JdbcRefundRepository(dataSource);
+//        return new JdbcTemplateRefundRepository(dataSource);
+    }
+
     // ===== 보드게임 관리 =====
     @Bean
     public BoardGameService boardGameService() {

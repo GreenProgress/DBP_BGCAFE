@@ -8,6 +8,7 @@
 <nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
 <main>
     <h1>현재 이용 현황</h1>
+    <p th:if="${message}" th:text="${message}"></p>
     <p th:text="|이용 중 ${usages.size()}건|"></p>
     <table border="1">
         <thead>
@@ -41,6 +42,27 @@
         </tr>
         </tbody>
     </table>
+
+    <h2>퇴장/정산</h2>
+    <form action="/checkout" method="post" onsubmit="return confirm('정산하면 되돌릴 수 없습니다. 정산할까요?')">
+        <label for="recordId">이용기록</label>
+        <select id="recordId" name="recordId" required>
+            <option value="">선택</option>
+            <option th:each="usage : ${usages}" th:value="${usage.recordId}"
+                    th:text="|${usage.recordId} / ${usage.memberName} / 테이블 ${usage.tableNo} / 포인트 ${usage.point}|"></option>
+        </select>
+        <label for="payMethod">결제수단</label>
+        <select id="payMethod" name="payMethod">
+            <option value="현금">현금</option>
+            <option value="신용카드">신용카드</option>
+            <option value="삼성페이">삼성페이</option>
+            <option value="네이버페이">네이버페이</option>
+            <option value="카카오페이">카카오페이</option>
+        </select>
+        <label for="usedPoint">사용포인트</label>
+        <input type="number" id="usedPoint" name="usedPoint" value="0" required>
+        <button type="submit">정산</button>
+    </form>
 </main>
 </body>
 </html>

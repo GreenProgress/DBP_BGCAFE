@@ -8,6 +8,7 @@
 <nav th:replace="~{fragments/sidebar :: sidebar}"></nav>
 <main>
     <h1>회원 상세</h1>
+    <p th:if="${message}" th:text="${message}"></p>
     <h2>회원정보</h2>
     <table border="1">
         <tr>
@@ -61,6 +62,7 @@
             <th>최종결제금액</th>
             <th>결제수단</th>
             <th>결제상태</th>
+            <th>환불</th>
         </tr>
         </thead>
         <tbody>
@@ -78,6 +80,14 @@
             <td th:text="${payment.paidAmount}"></td>
             <td th:text="${payment.payMethod}"></td>
             <td th:text="${payment.payStatus}"></td>
+            <td>
+                <form action="/members/refund" method="post" th:if="${payment.payStatus == '완료'}"
+                      onsubmit="return confirm('환불하면 되돌릴 수 없습니다. 환불할까요?')">
+                    <input type="hidden" name="invoiceId" th:value="${payment.invoiceId}">
+                    <input type="hidden" name="memberId" th:value="${detail.member.id}">
+                    <button type="submit">환불</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>
